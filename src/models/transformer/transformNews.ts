@@ -29,10 +29,13 @@ export const transformPartialNewsModel = (
 export const transformNewsModel = (
   news: Entry<TypeNewsSkeleton, "WITHOUT_UNRESOLVABLE_LINKS", string>
 ): NewsModel => {
-  const { content, papers } = news.fields;
+  const { content, papers, contentAfterPapers } = news.fields;
   return {
     ...transformPartialNewsModel(news),
     contentMd: content,
+    contentAfterPapersMd: contentAfterPapers?.trim()
+      ? contentAfterPapers
+      : null,
     presentations: (papers ?? [])
       .map((paper) => (paper ? transformPresentationModel(paper) : null))
       .filter(

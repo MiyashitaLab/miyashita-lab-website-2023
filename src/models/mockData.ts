@@ -82,6 +82,7 @@ export const newsModelMock = (faker: Faker): NewsModel => {
     thumbnailImg: imageMock(faker),
     contentMd: faker.lorem.paragraphs(),
     presentations: [],
+    contentAfterPapersMd: null,
   };
 };
 

@@ -8,17 +8,17 @@ import { PresentationModel } from "@/models/models";
 export type PresentationCardSectionProps = {
   presentations: PresentationModel[];
   /**
-   * @default "発表一覧"
+   * @default "研究紹介"
    */
   heading?: string;
 };
 
 /**
- * 学会参加報告の「発表一覧」セクション（見出し + 論文カードのグリッド）
+ * 学会参加報告の「研究紹介」セクション（見出し + 論文カードのグリッド）
  */
 export const PresentationCardSection: FC<PresentationCardSectionProps> = ({
   presentations,
-  heading = "発表一覧",
+  heading = "研究紹介",
 }) => {
   if (presentations.length === 0) return null;
 

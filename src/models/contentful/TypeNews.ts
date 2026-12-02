@@ -8,6 +8,7 @@ export interface TypeNewsFields {
     thumbnail?: EntryFieldTypes.AssetLink;
     content: EntryFieldTypes.Text;
     papers?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypePaperSkeleton>>;
+    contentAfterPapers?: EntryFieldTypes.Text;
 }
 
 export type TypeNewsSkeleton = EntrySkeletonType<TypeNewsFields, "news">;

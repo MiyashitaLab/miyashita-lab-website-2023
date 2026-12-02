@@ -81,6 +81,16 @@ export const ConferenceReportEC2025: Story = {
 
 宮下研からは9件の発表が行われ、多くの表彰をいただきました。`,
     presentations: ec2025PresentationsMock,
+    contentAfterPapers: `【各賞について】
+
+<一般セッション優秀賞>
+一般セッションに投稿された研究の中で優れた研究におくられます
+
+<レコメンデモ認定>
+専門家推薦に基づき、デモ発表で優秀な研究発表におくられます
+
+<対話発表賞>
+参加者投票に基づき、デモ・ポスター発表で優秀な研究発表におくられます`,
   },
   render: (args) => (
     <Layout>

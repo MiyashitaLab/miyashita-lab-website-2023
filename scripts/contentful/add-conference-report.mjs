@@ -1,7 +1,7 @@
 /**
  * 学会参加報告用のContentfulスキーマを追加するスクリプト
  *
- * - 「ニュース (news)」に「発表論文 (papers)」フィールドを追加
+ * - 「ニュース (news)」に「発表論文 (papers)」「本文（発表論文の後） (contentAfterPapers)」フィールドを追加
  * - 「論文 (paper)」に「表彰 (awards)」フィールドを追加
  *
  * 何度実行しても安全（既にあるものはスキップ）。
@@ -44,7 +44,23 @@ const additions = [
     control: {
       widgetId: "entryCardsEditor",
       helpText:
-        "学会参加報告の場合、発表した論文を選ぶと本文の後に論文カードとして並べて表示されます。表彰は論文の「表彰」欄に入力してください。",
+        "学会参加報告の場合、発表した論文を選ぶと本文の後に論文カード（研究紹介）として並べて表示されます。表彰は論文の「表彰」欄に入力してください。",
+    },
+  },
+  {
+    contentTypeId: "news",
+    after: "papers",
+    field: {
+      id: "contentAfterPapers",
+      name: "本文（発表論文の後）",
+      type: "Text",
+      required: false,
+      localized: false,
+    },
+    control: {
+      widgetId: "markdown",
+      helpText:
+        "発表論文のカードの後に表示する本文（例：【各賞について】）。Markdownで記述してください。空欄なら何も表示しません。",
     },
   },
   {
