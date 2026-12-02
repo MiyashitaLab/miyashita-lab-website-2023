@@ -21,14 +21,10 @@ export type PresentationCardProps = PresentationModel;
 export const PresentationCard: FC<PresentationCardProps> = ({
   title,
   href,
-  isExternal,
   thumbnailImg,
   authors,
-  presentationType,
   awards,
 }) => {
-  const hasAward = awards.length > 0;
-
   return (
     <div
       className={
@@ -49,19 +45,10 @@ export const PresentationCard: FC<PresentationCardProps> = ({
             xl: "640px",
           }}
         />
-        {presentationType && (
-          <span
-            className={
-              "absolute left-3 top-3 rounded-full bg-white/90 px-3 py-0.5 text-xs font-semibold text-cyan-800 shadow"
-            }
-          >
-            {presentationType}
-          </span>
-        )}
       </div>
 
       <div className={"flex flex-1 flex-col gap-2 p-4"}>
-        {hasAward && (
+        {awards.length > 0 && (
           <ul className={"flex flex-wrap gap-1.5"}>
             {awards.map((award) => (
               <li
@@ -78,18 +65,9 @@ export const PresentationCard: FC<PresentationCardProps> = ({
         )}
 
         <p className={"text-lg font-semibold leading-snug text-gray-900"}>
-          {href ? (
-            <WrapLink
-              href={href}
-              target={isExternal ? "_blank" : undefined}
-              rel={isExternal ? "noopener noreferrer" : undefined}
-              className={"after:absolute after:inset-0"}
-            >
-              <BeautifulBreak>{title}</BeautifulBreak>
-            </WrapLink>
-          ) : (
+          <WrapLink href={href} className={"after:absolute after:inset-0"}>
             <BeautifulBreak>{title}</BeautifulBreak>
-          )}
+          </WrapLink>
         </p>
 
         {/* 著者の表記・折り返しは研究詳細ページ（/researches/[id]）と揃える */}
@@ -106,21 +84,15 @@ export const PresentationCard: FC<PresentationCardProps> = ({
           </div>
         )}
 
-        {href && (
-          <span
-            aria-hidden
-            className={
-              "mt-auto flex items-center justify-end gap-1.5 pt-2 text-sm font-medium text-cyan-700"
-            }
-          >
-            {isExternal ? "外部サイトで見る" : "論文ページへ"}
-            <Icon
-              fontStyle={"solid"}
-              name={isExternal ? "arrow-up-right-from-square" : "arrow-right"}
-              size={"xs"}
-            />
-          </span>
-        )}
+        <span
+          aria-hidden
+          className={
+            "mt-auto flex items-center justify-end gap-1.5 pt-2 text-sm font-medium text-cyan-700"
+          }
+        >
+          論文ページへ
+          <Icon fontStyle={"solid"} name={"arrow-right"} size={"xs"} />
+        </span>
       </div>
     </div>
   );

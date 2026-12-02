@@ -1,8 +1,5 @@
 import { fetchMemberSlugByAuthor } from "@/lib/cms/fetchMember";
-import {
-  fetchNewsSlugsByPaper,
-  fetchNewsSlugsByPresentation,
-} from "@/lib/cms/fetchNews";
+import { fetchNewsSlugsByPaper } from "@/lib/cms/fetchNews";
 import { fetchPaperIdListByAuthor } from "@/lib/cms/fetchPaper";
 import { fetchSnapshotsSlug } from "@/lib/cms/fetchSnapshot";
 import { ROUTES } from "@/lib/routes";
@@ -41,15 +38,10 @@ export const modelDependencies = {
     );
     return [ROUTES.HOME, ROUTES.NEWS, ...updatedRoutes];
   },
-  conferencePresentation: async ({ id }) => {
-    //学会発表を掲載しているニュース（学会参加報告）
-    const newsSlugs = await fetchNewsSlugsByPresentation(id).catch(() => []);
-    return newsSlugs.map((slug) => ROUTES.NEWS_DETAIL(slug));
-  },
   pages: async (_) => [ROUTES.COPYRIGHT, ROUTES.ABOUT, ROUTES.PRIVACY_POLICY],
   paper: async ({ id, slug }) => {
     //paperはslugを持たない
-    //学会参加報告の論文カードにタイトル・サムネイル等を表示しているので、そのニュースも更新する
+    //学会参加報告の論文カードにタイトル・サムネイル・表彰等を表示しているので、そのニュースも更新する
     const newsSlugs = await fetchNewsSlugsByPaper(id).catch(() => []);
     return [
       ROUTES.HOME,

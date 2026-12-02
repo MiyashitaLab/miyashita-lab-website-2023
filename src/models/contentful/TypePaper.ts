@@ -19,6 +19,7 @@ export interface TypePaperFields {
     publisher?: EntryFieldTypes.Symbol;
     copyrightHolder?: EntryFieldTypes.Symbol;
     customMetaList?: EntryFieldTypes.Array<EntryFieldTypes.Symbol>;
+    awards?: EntryFieldTypes.Array<EntryFieldTypes.Symbol>;
     thumbnail?: EntryFieldTypes.AssetLink;
     youtubeUrl?: EntryFieldTypes.Symbol;
     slidePdf?: EntryFieldTypes.AssetLink;

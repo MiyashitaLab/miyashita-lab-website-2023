@@ -1,9 +1,6 @@
 import { client } from "@/lib/cms/contentfulClient";
 import { fetchAllEntries } from "@/lib/cms/fetchAllEntries";
-import {
-  TypeConferencePresentationSkeleton,
-  TypeNewsSkeleton,
-} from "@/models/contentful";
+import { TypeNewsSkeleton } from "@/models/contentful";
 import { NewsModel, PartialNewsModel } from "@/models/models";
 import {
   transformNewsModel,
@@ -43,8 +40,8 @@ export const fetchNews = async (slug: string): Promise<NewsModel> => {
     await client.withoutUnresolvableLinks.getEntries<TypeNewsSkeleton>({
       content_type: "news",
       "fields.slug": slug,
-      // news -> 学会発表 -> 論文 -> 著者・サムネイル まで解決する
-      include: 3,
+      // news -> 発表論文 -> 著者・サムネイル まで解決する
+      include: 2,
     });
 
   const newsEntry = news.items[0];
@@ -56,14 +53,14 @@ export const fetchNews = async (slug: string): Promise<NewsModel> => {
 };
 
 /**
- * 指定した学会発表エントリを掲載しているニュースのslug一覧
+ * 指定した論文を発表論文として載せているニュース（学会参加報告）のslug一覧
  */
-export const fetchNewsSlugsByPresentation = async (
-  presentationId: string
+export const fetchNewsSlugsByPaper = async (
+  paperId: string
 ): Promise<string[]> => {
   //https://github.com/contentful/contentful.js/blob/master/TYPESCRIPT.md#limitation
   //referenceによるクエリは型が効かないので注意
-  const queryParam = { links_to_entry: presentationId };
+  const queryParam = { links_to_entry: paperId };
 
   const newsList = await fetchAllEntries<TypeNewsSkeleton>({
     content_type: "news",
@@ -72,27 +69,4 @@ export const fetchNewsSlugsByPresentation = async (
   });
 
   return newsList.map((news) => news.fields.slug);
-};
-
-/**
- * 指定した論文を学会発表として紹介しているニュースのslug一覧
- */
-export const fetchNewsSlugsByPaper = async (
-  paperId: string
-): Promise<string[]> => {
-  const queryParam = { links_to_entry: paperId };
-
-  const presentations =
-    await fetchAllEntries<TypeConferencePresentationSkeleton>({
-      content_type: "conferencePresentation",
-      select: ["sys.id"],
-      ...queryParam,
-    });
-
-  const slugs = await Promise.all(
-    presentations.map((presentation) =>
-      fetchNewsSlugsByPresentation(presentation.sys.id)
-    )
-  );
-  return Array.from(new Set(slugs.flat()));
 };
