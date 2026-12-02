@@ -2,8 +2,13 @@ import { Entry } from "contentful";
 
 import { CardDefaultImg } from "@/lib/publicImage";
 import { TypeNewsSkeleton } from "@/models/contentful";
-import { NewsModel, PartialNewsModel } from "@/models/models";
+import {
+  NewsModel,
+  PartialNewsModel,
+  PresentationModel,
+} from "@/models/models";
 import { transformCMSImage } from "@/models/transformer/transformCMSImage";
+import { transformPresentationModel } from "@/models/transformer/transformPresentation";
 
 export const transformPartialNewsModel = (
   news: Entry<TypeNewsSkeleton, "WITHOUT_UNRESOLVABLE_LINKS", string>
@@ -24,9 +29,17 @@ export const transformPartialNewsModel = (
 export const transformNewsModel = (
   news: Entry<TypeNewsSkeleton, "WITHOUT_UNRESOLVABLE_LINKS", string>
 ): NewsModel => {
-  const { content } = news.fields;
+  const { content, presentations } = news.fields;
   return {
     ...transformPartialNewsModel(news),
     contentMd: content,
+    presentations: (presentations ?? [])
+      .map((presentation) =>
+        presentation ? transformPresentationModel(presentation) : null
+      )
+      .filter(
+        (presentation): presentation is PresentationModel =>
+          presentation !== null
+      ),
   };
 };

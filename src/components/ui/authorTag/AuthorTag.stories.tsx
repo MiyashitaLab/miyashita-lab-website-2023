@@ -5,7 +5,7 @@ import { AuthorTag } from "./AuthorTag";
 import type { Meta } from "@storybook/react";
 
 const meta: Meta<typeof AuthorTag> = {
-  title: "Pages/Research/AuthorTag",
+  title: "AuthorTag",
   component: AuthorTag,
 };
 
@@ -18,7 +18,7 @@ export const Author = {
     thumbnail: {
       src: "./member-default.png",
     },
-    name: "宮下 芳明",
+    name: "宮下芳明",
     href: "#",
   },
 } as const satisfies Story;

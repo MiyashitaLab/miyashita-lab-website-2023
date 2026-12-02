@@ -2,6 +2,11 @@ import { StoryObj } from "@storybook/react";
 
 import { ArticleDetail } from "./ArticleDetail";
 
+import {
+  conferencePresentationsMock,
+  ec2024PresentationsMock,
+  ec2025PresentationsMock,
+} from "@/models/mockData";
 import { Layout } from "src/components/page/layout";
 
 import type { Meta } from "@storybook/react";
@@ -23,6 +28,59 @@ export const News: Story = {
     content: `2023年3月1日～3日にで開催されたインタラクション2023に参加しました！
 
 宮下研からは4件の発表が行われました（B3デモx1、B4デモx1、M1登壇x1、M2デモx1）`,
+  },
+  render: (args) => (
+    <Layout>
+      <ArticleDetail {...args} />
+    </Layout>
+  ),
+};
+
+export const ConferenceReport: Story = {
+  args: {
+    title: "WISS2025に参加しました",
+    type: "news",
+    date: new Date("2025-12-05"),
+    content: `2025年12月3日～12月5日に北海道定山渓ビューホテルにて開催された第33回インタラクティブシステムとソフトウェアに関するワークショップ(WISS2025)に参加しました。宮下研究室からは6件の発表が行われ、3件の表彰をいただきました。
+
+議論に参加いただき、誠にありがとうございました。`,
+    presentations: conferencePresentationsMock,
+  },
+  render: (args) => (
+    <Layout>
+      <ArticleDetail {...args} />
+    </Layout>
+  ),
+};
+
+export const ConferenceReportEC2024: Story = {
+  name: "Conference Report (EC2024)",
+  args: {
+    title: "EC2024に参加しました",
+    type: "news",
+    date: new Date("2024-09-04"),
+    content: `2024年9月2日～9月4日に北海道情報大学で開催されたエンタテインメントコンピューティング2024に参加しました。
+
+宮下研からは6件の発表が行われ、多くの表彰をいただきました。皆さんから多くの議論、フィードバックをいただきました。ありがとうございました！`,
+    presentations: ec2024PresentationsMock,
+  },
+  render: (args) => (
+    <Layout>
+      <ArticleDetail {...args} />
+    </Layout>
+  ),
+};
+
+export const ConferenceReportEC2025: Story = {
+  name: "Conference Report (EC2025)",
+  args: {
+    title: "EC2025に参加しました",
+    type: "news",
+    date: new Date("2025-08-27"),
+    content: `2025年8月25日～8月27日に日本大学文理学部キャンパスで開催されたエンタテインメントコンピューティング2025に参加しました。
+
+宮下研からは9件の発表が行われ、多くの表彰をいただきました。`,
+    presentations: ec2025PresentationsMock,
   },
   render: (args) => (
     <Layout>

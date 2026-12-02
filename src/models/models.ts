@@ -45,6 +45,24 @@ export type PartialNewsModel = {
 
 export type NewsModel = PartialNewsModel & {
   contentMd: string;
+  /**
+   * 学会参加報告などで紹介する発表一覧（本文の後に論文カードとして表示）
+   */
+  presentations: PresentationModel[];
+};
+
+/**
+ * 学会参加報告の論文カード1枚分
+ * 論文エントリが紐付いていればそこから自動で埋め、個別に入力された値があればそちらを優先する
+ */
+export type PresentationModel = {
+  title: string;
+  href: string | null;
+  isExternal: boolean;
+  thumbnailImg: CMSImageWithSize;
+  authors: string[];
+  presentationType: string | null;
+  awards: string[];
 };
 
 export type PartialPaperModel = {

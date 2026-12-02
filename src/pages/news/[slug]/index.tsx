@@ -21,6 +21,7 @@ const NewsDetailPage: NextPage<Props> = ({ ...props }) => {
         title={props.title}
         date={new Date(props.dateStr)}
         content={props.contentMd}
+        presentations={props.presentations}
       />
     </>
   );

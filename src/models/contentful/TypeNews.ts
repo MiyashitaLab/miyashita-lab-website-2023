@@ -1,4 +1,5 @@
 import type { ChainModifiers, Entry, EntryFieldTypes, EntrySkeletonType, LocaleCode } from "contentful";
+import type { TypeConferencePresentationSkeleton } from "./TypeConferencePresentation";
 
 export interface TypeNewsFields {
     title: EntryFieldTypes.Symbol;
@@ -6,6 +7,7 @@ export interface TypeNewsFields {
     date: EntryFieldTypes.Date;
     thumbnail?: EntryFieldTypes.AssetLink;
     content: EntryFieldTypes.Text;
+    presentations?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeConferencePresentationSkeleton>>;
 }
 
 export type TypeNewsSkeleton = EntrySkeletonType<TypeNewsFields, "news">;
