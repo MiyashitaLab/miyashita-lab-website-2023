@@ -1,9 +1,9 @@
-import { StoryObj } from "@storybook/react";
+import { StoryObj } from "@storybook/nextjs";
 import { FC } from "react";
 
 import { BeautifulBreak, BeautifulBreakProps } from "./BeautifulBreak";
 
-import type { Meta } from "@storybook/react";
+import type { Meta } from "@storybook/nextjs";
 
 //シンプルにargsでboxWidthを追加しようとするとTSの型でエラーが出るためこのようにしている
 
@@ -47,5 +47,13 @@ export const Primary: Story = {
     children:
       "ポインティング手法の評価実験における速さと正確さへのバイアスが評価結果に与える影響",
     boxWidth: 500,
+  },
+};
+
+export const LongResearchTitle: Story = {
+  args: {
+    children:
+      "OpticDesigner：多様な光学レンズ効果をカスタマイズ可能な3Dプリントレンズフィルターデザインシステム",
+    boxWidth: 200,
   },
 };

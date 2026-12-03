@@ -1,6 +1,9 @@
 import { fetchMemberSlugByAuthor } from "@/lib/cms/fetchMember";
 import { fetchNewsSlugsByPaper } from "@/lib/cms/fetchNews";
-import { fetchPaperIdListByAuthor } from "@/lib/cms/fetchPaper";
+import {
+  fetchPaperIdListByAuthor,
+  fetchPaperIdListByCopyright,
+} from "@/lib/cms/fetchPaper";
 import { fetchSnapshotsSlug } from "@/lib/cms/fetchSnapshot";
 import { ROUTES } from "@/lib/routes";
 
@@ -49,6 +52,10 @@ export const modelDependencies = {
       ROUTES.RESEARCH_DETAIL(id),
       ...newsSlugs.map((newsSlug) => ROUTES.NEWS_DETAIL(newsSlug)),
     ];
+  },
+  copyright: async ({ id }) => {
+    const paperIdList = await fetchPaperIdListByCopyright(id);
+    return paperIdList.map((paperId) => ROUTES.RESEARCH_DETAIL(paperId));
   },
   project: async ({ id, slug }) => {
     const updatedRoutes = await updatedSlugRoutes(

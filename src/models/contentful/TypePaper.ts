@@ -1,5 +1,6 @@
 import type { ChainModifiers, Entry, EntryFieldTypes, EntrySkeletonType, LocaleCode } from "contentful";
 import type { TypeAuthorSkeleton } from "./TypeAuthor";
+import type { TypeCopyrightSkeleton } from "./TypeCopyright";
 
 export interface TypePaperFields {
     title: EntryFieldTypes.Symbol;
@@ -23,7 +24,8 @@ export interface TypePaperFields {
     thumbnail?: EntryFieldTypes.AssetLink;
     youtubeUrl?: EntryFieldTypes.Symbol;
     slidePdf?: EntryFieldTypes.AssetLink;
+    copyright?: EntryFieldTypes.EntryLink<TypeCopyrightSkeleton>;
 }
 
 export type TypePaperSkeleton = EntrySkeletonType<TypePaperFields, "paper">;
-export type TypePaper<Modifiers extends ChainModifiers, Locales extends LocaleCode> = Entry<TypePaperSkeleton, Modifiers, Locales>;
+export type TypePaper<Modifiers extends ChainModifiers, Locales extends LocaleCode = LocaleCode> = Entry<TypePaperSkeleton, Modifiers, Locales>;
