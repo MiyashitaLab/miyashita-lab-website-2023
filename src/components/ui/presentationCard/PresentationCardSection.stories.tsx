@@ -1,10 +1,10 @@
-import { StoryObj } from "@storybook/react";
+import { StoryObj } from "@storybook/nextjs";
 
 import { PresentationCardSection } from "./PresentationCardSection";
 
 import { conferencePresentationsMock } from "@/models/mockData";
 
-import type { Meta } from "@storybook/react";
+import type { Meta } from "@storybook/nextjs";
 
 const meta: Meta<typeof PresentationCardSection> = {
   title: "PresentationCardSection",
