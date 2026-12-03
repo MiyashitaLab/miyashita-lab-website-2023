@@ -1,4 +1,5 @@
 import { fetchMemberSlugByAuthor } from "@/lib/cms/fetchMember";
+import { fetchNewsSlugsByPaper } from "@/lib/cms/fetchNews";
 import {
   fetchPaperIdListByAuthor,
   fetchPaperIdListByCopyright,
@@ -43,7 +44,14 @@ export const modelDependencies = {
   pages: async (_) => [ROUTES.COPYRIGHT, ROUTES.ABOUT, ROUTES.PRIVACY_POLICY],
   paper: async ({ id, slug }) => {
     //paperはslugを持たない
-    return [ROUTES.HOME, ROUTES.RESEARCHES, ROUTES.RESEARCH_DETAIL(id)];
+    //学会参加報告の論文カードにタイトル・サムネイル・表彰等を表示しているので、そのニュースも更新する
+    const newsSlugs = await fetchNewsSlugsByPaper(id).catch(() => []);
+    return [
+      ROUTES.HOME,
+      ROUTES.RESEARCHES,
+      ROUTES.RESEARCH_DETAIL(id),
+      ...newsSlugs.map((newsSlug) => ROUTES.NEWS_DETAIL(newsSlug)),
+    ];
   },
   copyright: async ({ id }) => {
     const paperIdList = await fetchPaperIdListByCopyright(id);

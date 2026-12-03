@@ -40,6 +40,8 @@ export const fetchNews = async (slug: string): Promise<NewsModel> => {
     await client.withoutUnresolvableLinks.getEntries<TypeNewsSkeleton>({
       content_type: "news",
       "fields.slug": slug,
+      // news -> 発表論文 -> 著者・サムネイル まで解決する
+      include: 2,
     });
 
   const newsEntry = news.items[0];
@@ -48,4 +50,23 @@ export const fetchNews = async (slug: string): Promise<NewsModel> => {
   }
 
   return transformNewsModel(news.items[0]);
+};
+
+/**
+ * 指定した論文を発表論文として載せているニュース（学会参加報告）のslug一覧
+ */
+export const fetchNewsSlugsByPaper = async (
+  paperId: string
+): Promise<string[]> => {
+  //https://github.com/contentful/contentful.js/blob/master/TYPESCRIPT.md#limitation
+  //referenceによるクエリは型が効かないので注意
+  const queryParam = { links_to_entry: paperId };
+
+  const newsList = await fetchAllEntries<TypeNewsSkeleton>({
+    content_type: "news",
+    select: ["fields.slug"],
+    ...queryParam,
+  });
+
+  return newsList.map((news) => news.fields.slug);
 };

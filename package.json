@@ -10,7 +10,8 @@
     "test": "vitest",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "generate-contentful-schema": "cf-content-types-generator --spaceId $CONTENTFUL_SPACE_ID --token $CONTENTFUL_ACCESS_TOKEN --v10 --out src/models/contentful"
+    "generate-contentful-schema": "cf-content-types-generator --spaceId $CONTENTFUL_SPACE_ID --token $CONTENTFUL_ACCESS_TOKEN --v10 --out src/models/contentful",
+    "contentful:add-conference-report": "node --env-file=.env.local scripts/contentful/add-conference-report.mjs"
   },
   "dependencies": {
     "@types/node": "22.20.5",

@@ -3,9 +3,9 @@ import { FC, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { BeautifulBreak } from "@/components/feature/beautifulBreak";
 import { WrapLink } from "@/components/feature/wrapLink";
-import { AuthorTag } from "@/components/page/researchDetail/AuthorTag";
 import { InfoItem } from "@/components/page/researchDetail/InfoItem";
 import { ResearchHero } from "@/components/page/researchDetail/ResearchHero";
+import { AuthorTag } from "@/components/ui/authorTag";
 import { HrLayout } from "@/components/ui/hrLayout";
 import { Icon } from "@/components/ui/icon";
 import { dateToYYYYMMDD } from "@/lib/formatDate";

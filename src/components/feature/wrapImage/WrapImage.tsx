@@ -33,6 +33,11 @@ export type WrapImageFillProps = CMSImage & {
   alt: string;
   priority?: boolean;
   sizes: SizeSet;
+  /**
+   * cover: 親を埋める（はみ出た部分は切れる） / contain: 画像全体を表示する
+   * @default "cover"
+   */
+  fit?: "cover" | "contain";
 };
 
 export type WrapImageInlineProps = CMSImage & {
@@ -101,6 +106,7 @@ export const WrapImageFill: FC<WrapImageFillProps> = ({
   alt,
   priority,
   sizes,
+  fit = "cover",
 }) => {
   const sizesSet = constructSizesSrcSet(sizes);
 
@@ -112,7 +118,7 @@ export const WrapImageFill: FC<WrapImageFillProps> = ({
         priority={priority}
         fill
         sizes={sizesSet}
-        className={"object-cover"}
+        className={fit === "contain" ? "object-contain" : "object-cover"}
       />
     </div>
   );
