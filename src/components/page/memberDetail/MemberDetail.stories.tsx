@@ -1,11 +1,11 @@
-import { StoryObj } from "@storybook/nextjs";
+import { StoryObj } from "@storybook/react";
 
 import { MemberDetail } from "./MemberDetail";
 
 import { MemberDefaultImg } from "@/lib/publicImage";
 import { Layout } from "src/components/page/layout";
 
-import type { Meta } from "@storybook/nextjs";
+import type { Meta } from "@storybook/react";
 
 const meta: Meta<typeof MemberDetail> = {
   title: "Pages/MemberDetail",
