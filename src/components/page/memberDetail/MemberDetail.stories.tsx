@@ -1,11 +1,11 @@
-import { StoryObj } from "@storybook/react";
+import { StoryObj } from "@storybook/nextjs";
 
 import { MemberDetail } from "./MemberDetail";
 
 import { MemberDefaultImg } from "@/lib/publicImage";
 import { Layout } from "src/components/page/layout";
 
-import type { Meta } from "@storybook/react";
+import type { Meta } from "@storybook/nextjs";
 
 const meta: Meta<typeof MemberDetail> = {
   title: "Pages/MemberDetail",
@@ -40,6 +40,7 @@ export const Primary: Story = {
     displayRole: "教員",
     roleSortOrder: 0,
     active: true,
+    hasPapers: true,
     author: {
       id: "homei",
       fullName: "宮下芳明",
@@ -62,4 +63,21 @@ export const Primary: Story = {
       <MemberDetail {...args} />
     </Layout>
   ),
+};
+
+export const WithoutPapers: Story = {
+  ...Primary,
+  args: {
+    ...Primary.args,
+    hasPapers: false,
+  },
+};
+
+export const WithoutAuthor: Story = {
+  ...Primary,
+  args: {
+    ...Primary.args,
+    author: undefined,
+    hasPapers: false,
+  },
 };
