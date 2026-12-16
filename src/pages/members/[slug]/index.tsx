@@ -1,12 +1,13 @@
 import { GetStaticPaths, GetStaticProps, NextPage } from "next";
+import { ComponentProps } from "react";
 
 import { Meta } from "@/components/feature/meta";
 import { fetchMember, fetchPartialMemberList } from "@/lib/cms/fetchMember";
+import { fetchPaperIdListByAuthor } from "@/lib/cms/fetchPaper";
 import { digestMarkdown } from "@/lib/digestMarkdown";
-import { MemberModel } from "@/models/models";
 import { MemberDetail } from "src/components/page/memberDetail";
 
-type Props = MemberModel;
+type Props = ComponentProps<typeof MemberDetail>;
 
 const MemberDetailPage: NextPage<Props> = ({ ...props }) => {
   return (
@@ -47,7 +48,12 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
     };
   }
 
+  const paperIds = memberData.author
+    ? await fetchPaperIdListByAuthor(memberData.author.id)
+    : [];
+
   return {
-    props: memberData,
+    props: { ...memberData, hasPapers: paperIds.length > 0 },
+    revalidate: 60,
   };
 };

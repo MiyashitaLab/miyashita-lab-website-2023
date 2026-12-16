@@ -6,20 +6,18 @@ import { PageLink } from "@/components/ui/pageLink";
 import { ROUTES } from "@/lib/routes";
 import { MemberModel } from "@/models/models";
 
-export const MemberDetail: FC<MemberModel> = ({
+export const MemberDetail: FC<MemberModel & { hasPapers: boolean }> = ({
   name,
   thumbnailImg,
   displayRole,
   author,
+  hasPapers,
   institution,
   contentMd,
   achievementMd,
 }) => {
-  const renderPageLink = () => {
-    const href = author && ROUTES.RESEARCH_AUTHOR_FILTERED(author.fullName);
-
-    return href && <PageLink href={href}>論文一覧</PageLink>;
-  };
+  const paperListUrl =
+    author && hasPapers ? ROUTES.RESEARCH_AUTHOR_FILTERED(author.fullName) : null;
 
   const renderImgArea = () => {
     return (
@@ -30,9 +28,11 @@ export const MemberDetail: FC<MemberModel> = ({
           width={200}
           height={200}
         />
-        <div className={"hidden py-4 text-center text-lg md:block"}>
-          {renderPageLink()}
-        </div>
+        {paperListUrl && (
+          <div className={"hidden py-4 text-center text-lg md:block"}>
+            <PageLink href={paperListUrl}>論文一覧</PageLink>
+          </div>
+        )}
       </div>
     );
   };
@@ -43,7 +43,11 @@ export const MemberDetail: FC<MemberModel> = ({
         <h1 className={"text-3xl font-semibold"}>{name}</h1>
         <p className={"my-2"}>{displayRole}</p>
         <p className={"my-2"}>{institution}</p>
-        <div className={"md:hidden"}>{renderPageLink()}</div>
+        {paperListUrl && (
+          <div className={"md:hidden"}>
+            <PageLink href={paperListUrl}>論文一覧</PageLink>
+          </div>
+        )}
       </>
     );
   };
