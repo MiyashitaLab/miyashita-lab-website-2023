@@ -3,8 +3,12 @@ import { ComponentProps } from "react";
 
 import { Meta } from "@/components/feature/meta";
 import { fetchMember, fetchPartialMemberList } from "@/lib/cms/fetchMember";
-import { fetchPaperIdListByAuthor } from "@/lib/cms/fetchPaper";
+import {
+  fetchPaperIdListByAuthor,
+  fetchPresentationMap,
+} from "@/lib/cms/fetchPaper";
 import { digestMarkdown } from "@/lib/digestMarkdown";
+import { extractPaperIds, splitPaperCards } from "@/lib/paperCardMarkdown";
 import { MemberDetail } from "src/components/page/memberDetail";
 
 type Props = ComponentProps<typeof MemberDetail>;
@@ -48,12 +52,19 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
     };
   }
 
-  const paperIds = memberData.author
-    ? await fetchPaperIdListByAuthor(memberData.author.id)
-    : [];
+  const { achievementMd, ...member } = memberData;
+
+  const [paperIds, presentations] = await Promise.all([
+    member.author ? fetchPaperIdListByAuthor(member.author.id) : [],
+    fetchPresentationMap(extractPaperIds(achievementMd)),
+  ]);
 
   return {
-    props: { ...memberData, hasPapers: paperIds.length > 0 },
+    props: {
+      ...member,
+      hasPapers: paperIds.length > 0,
+      achievementBlocks: splitPaperCards(achievementMd, presentations),
+    },
     revalidate: 60,
   };
 };

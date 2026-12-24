@@ -49,6 +49,26 @@ $ npm run contentful:add-conference-report             # ドライラン（変�
 $ npm run contentful:add-conference-report -- --apply  # 反映
 ```
 
+## メンバーページに論文カードを載せる（Contentful）
+
+メンバーの **業績 (achievement)** に、論文ページのURLだけの行を書くと、論文カードに変わる。
+見出しは自由に書けるので、年別・国際/国内別など好きな分け方ができる。
+
+```markdown
+## 国際会議
+https://www.miyashita.com/researches/xxxx
+https://www.miyashita.com/researches/yyyy
+
+## 国内会議
+https://www.miyashita.com/researches/zzzz
+```
+
+- URLは、論文ページを開いてアドレスバーからコピーする
+- 並び順や分け方を変えるときは、行を切り貼りする
+- `[タイトル](URL)` と書いた場合や、同じ行に他の文字がある場合は、カードにならず今まで通りリンクになる
+- 論文が見つからないURLは、ただのリンクとして表示される
+- 論文を更新したときは、メンバーページの再生成（60秒間隔）で反映される
+
 ## 依存関係
 
 何のためにパッケージを追加したのかを忘れないようにするためのメモ。

@@ -3,6 +3,7 @@ import { StoryObj } from "@storybook/nextjs";
 import { MemberDetail } from "./MemberDetail";
 
 import { MemberDefaultImg } from "@/lib/publicImage";
+import { ec2025PresentationsMock } from "@/models/mockData";
 import { Layout } from "src/components/page/layout";
 
 import type { Meta } from "@storybook/nextjs";
@@ -56,7 +57,7 @@ export const Primary: Story = {
     institution:
       "明治大学 総合数理学部 先端メディアサイエンス学科 教授 / JST CREST",
     contentMd: content,
-    achievementMd: achievements,
+    achievementBlocks: [{ type: "markdown", markdown: achievements }],
   },
   render: (args) => (
     <Layout>
@@ -79,5 +80,23 @@ export const WithoutAuthor: Story = {
     ...Primary.args,
     author: undefined,
     hasPapers: false,
+  },
+};
+
+/** 業績に論文URLを書いて、論文カードを並べた例 */
+export const WithPaperCards: Story = {
+  ...Primary,
+  args: {
+    ...Primary.args,
+    achievementBlocks: [
+      { type: "markdown", markdown: "## 国際会議" },
+      { type: "papers", presentations: ec2025PresentationsMock.slice(0, 2) },
+      {
+        type: "markdown",
+        markdown: "## 国内会議\n**主著**の論文を中心に載せています。",
+      },
+      { type: "papers", presentations: ec2025PresentationsMock.slice(2, 5) },
+      { type: "markdown", markdown: "## その他\n- 業績1\n- 業績2" },
+    ],
   },
 };
