@@ -64,6 +64,10 @@ export type PresentationModel = {
   thumbnailImg: CMSImageWithSize;
   authors: string[];
   awards: string[];
+  /**
+   * 発表情報（学会名・論文誌名と年）
+   */
+  venue?: string | null;
 };
 
 export type PartialPaperModel = {

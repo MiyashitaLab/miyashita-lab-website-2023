@@ -9,7 +9,13 @@ import { MemberDefaultImg } from "@/lib/publicImage";
 import { ROUTES } from "@/lib/routes";
 import { PresentationModel } from "@/models/models";
 
-export type PresentationCardProps = PresentationModel;
+export type PresentationCardProps = PresentationModel & {
+  /**
+   * 発表情報（学会名・論文誌名と年）を表示するか
+   * @default false
+   */
+  showVenue?: boolean;
+};
 
 /**
  * 学会参加報告で発表した論文を紹介するカード
@@ -24,6 +30,8 @@ export const PresentationCard: FC<PresentationCardProps> = ({
   thumbnailImg,
   authors,
   awards,
+  venue,
+  showVenue = false,
 }) => {
   return (
     <div
@@ -69,6 +77,10 @@ export const PresentationCard: FC<PresentationCardProps> = ({
             <BeautifulBreak>{title}</BeautifulBreak>
           </WrapLink>
         </p>
+
+        {showVenue && venue && (
+          <p className={"text-sm text-gray-600"}>{venue}</p>
+        )}
 
         {/* 著者の表記・折り返しは研究詳細ページ（/researches/[id]）と揃える */}
         {authors.length > 0 && (

@@ -21,7 +21,8 @@ type PaperEntry = Entry<
 export const transformPresentationModel = (
   paper: PaperEntry
 ): PresentationModel | null => {
-  const { title, author, thumbnail, awards } = paper.fields;
+  const { title, author, thumbnail, awards, journalTitle, publicationDate } =
+    paper.fields;
 
   const displayTitle = title?.trim();
   if (!displayTitle) return null;
@@ -40,7 +41,28 @@ export const transformPresentationModel = (
       .filter(isDefined)
       .map((paperAuthor) => paperAuthor.fields.fullName),
     awards: (awards ?? []).map((award) => award.trim()).filter(Boolean),
+    venue: formatVenue(journalTitle, publicationDate),
   };
+};
+
+/**
+ * 学会名・論文誌名に発表年を添える
+ * 名前に年が入っている場合（WISS2025、UIST '25 など）は重複するので添えない
+ */
+const formatVenue = (
+  journalTitle: string | undefined,
+  publicationDate: string | undefined
+): string | null => {
+  const name = journalTitle?.trim();
+  if (!name) return null;
+
+  const year = publicationDate?.slice(0, 4);
+  if (!year) return name;
+
+  const includesYear =
+    name.includes(year) ||
+    ["'", "’", "‘"].some((quote) => name.includes(quote + year.slice(2)));
+  return includesYear ? name : `${name}, ${year}`;
 };
 
 const isDefined = <T>(value: T | undefined): value is T => value !== undefined;

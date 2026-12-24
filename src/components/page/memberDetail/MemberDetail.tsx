@@ -83,7 +83,10 @@ export const MemberDetail: FC<MemberDetailProps> = ({
         {achievementBlocks.map((block, i) =>
           block.type === "papers" ? (
             <div key={i} className={"my-6"}>
-              <PresentationCardGrid presentations={block.presentations} />
+              <PresentationCardGrid
+                presentations={block.presentations}
+                showVenue
+              />
             </div>
           ) : (
             <MarkdownContent key={i} markdown={block.markdown} />
