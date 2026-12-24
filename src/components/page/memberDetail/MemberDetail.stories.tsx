@@ -57,8 +57,7 @@ export const Primary: Story = {
     institution:
       "明治大学 総合数理学部 先端メディアサイエンス学科 教授 / JST CREST",
     contentMd: content,
-    achievementMd: achievements,
-    researchSections: [],
+    achievementBlocks: [{ type: "markdown", markdown: achievements }],
   },
   render: (args) => (
     <Layout>
@@ -84,47 +83,20 @@ export const WithoutAuthor: Story = {
   },
 };
 
-/** 年別に整理した例 */
-export const SectionsByYear: Story = {
+/** 業績に論文URLを書いて、論文カードを並べた例 */
+export const WithPaperCards: Story = {
   ...Primary,
   args: {
     ...Primary.args,
-    researchSections: [
+    achievementBlocks: [
+      { type: "markdown", markdown: "## 国際会議" },
+      { type: "papers", presentations: ec2025PresentationsMock.slice(0, 2) },
       {
-        id: "2025",
-        heading: "2025年",
-        descriptionMd: null,
-        presentations: ec2025PresentationsMock.slice(0, 3),
+        type: "markdown",
+        markdown: "## 国内会議\n**主著**の論文を中心に載せています。",
       },
-      {
-        id: "2024",
-        heading: "2024年",
-        descriptionMd: null,
-        presentations: ec2025PresentationsMock.slice(3, 5),
-      },
-    ],
-  },
-};
-
-/** 国際/国内で整理し、説明文も付けた例（業績欄は空） */
-export const SectionsByVenue: Story = {
-  ...Primary,
-  args: {
-    ...Primary.args,
-    achievementMd: "",
-    researchSections: [
-      {
-        id: "international",
-        heading: "国際会議",
-        descriptionMd: "**主著**の論文を中心に載せています。",
-        presentations: ec2025PresentationsMock.slice(0, 2),
-      },
-      {
-        id: "domestic",
-        heading: "国内会議",
-        descriptionMd: null,
-        presentations: ec2025PresentationsMock.slice(1, 4),
-      },
+      { type: "papers", presentations: ec2025PresentationsMock.slice(2, 5) },
+      { type: "markdown", markdown: "## その他\n- 業績1\n- 業績2" },
     ],
   },
 };

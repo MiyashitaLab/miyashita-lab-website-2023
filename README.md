@@ -49,27 +49,25 @@ $ npm run contentful:add-conference-report             # ドライラン（変�
 $ npm run contentful:add-conference-report -- --apply  # 反映
 ```
 
-## メンバーページの研究セクションの書き方（Contentful）
+## メンバーページに論文カードを載せる（Contentful）
 
-メンバーの「研究セクション」に追加すると、自己紹介と業績の間に、見出し付きで論文カードが並ぶ。
-見出しと論文は自由に決められるので、年別・国際/国内別など好きな分け方ができる。
+メンバーの **業績 (achievement)** に、論文ページのURLだけの行を書くと、論文カードに変わる。
+見出しは自由に書けるので、年別・国際/国内別など好きな分け方ができる。
 
-1. メンバーの「研究セクション」→「Create new entry」でセクションを作る
-2. **管理用の名前** に、他の人と区別できる名前を付ける（例：`宮下芳明_2025年`。サイトには表示されない）
-3. **見出し** を書き、**論文** を選ぶ。必要なら **説明文** も書く（任意、Markdown）
-4. セクションと論文の並び順はドラッグで変更
-5. セクションとメンバーの両方をPublishする
+```markdown
+## 国際会議
+https://www.miyashita.com/researches/xxxx
+https://www.miyashita.com/researches/yyyy
 
-同じ論文を複数のセクションに載せてもよい。新しい論文は自動では追加されないので、各自でセクションに追加する。
-
-スキーマの追加は、学会参加報告と同じくスクリプトで行う。
-
-```shell
-$ npm run contentful:add-research-section             # ドライラン（変更内容の確認のみ）
-$ npm run contentful:add-research-section -- --apply  # 反映
+## 国内会議
+https://www.miyashita.com/researches/zzzz
 ```
 
-セクションの編集をすぐ反映するには、ContentfulのWebhookが `researchSection` でも `/api/isr` を呼ぶようにする（呼ばれない場合も、メンバーページは60秒間隔で再生成される）。
+- URLは、論文ページを開いてアドレスバーからコピーする
+- 並び順や分け方を変えるときは、行を切り貼りする
+- `[タイトル](URL)` と書いた場合や、同じ行に他の文字がある場合は、カードにならず今まで通りリンクになる
+- 論文が見つからないURLは、ただのリンクとして表示される
+- 論文を更新したときは、メンバーページの再生成（60秒間隔）で反映される
 
 ## 依存関係
 

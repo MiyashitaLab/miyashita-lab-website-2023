@@ -1,6 +1,5 @@
 import type { ChainModifiers, Entry, EntryFieldTypes, EntrySkeletonType, LocaleCode } from "contentful";
 import type { TypeAuthorSkeleton } from "./TypeAuthor";
-import type { TypeResearchSectionSkeleton } from "./TypeResearchSection";
 
 export interface TypeMemberFields {
     name: EntryFieldTypes.Symbol;
@@ -11,7 +10,6 @@ export interface TypeMemberFields {
     institution: EntryFieldTypes.Symbol;
     content?: EntryFieldTypes.Text;
     achievement?: EntryFieldTypes.Text;
-    researchSections?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeResearchSectionSkeleton>>;
     enrolledYear: EntryFieldTypes.Integer;
     graduatedYear: EntryFieldTypes.Integer;
     status: EntryFieldTypes.Symbol<"auto" | "bachelor" | "doctor" | "enrolled" | "master" | "withdrawn">;

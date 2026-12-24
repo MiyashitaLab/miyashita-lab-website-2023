@@ -34,20 +34,6 @@ export type MemberModel = PartialMemberModel & {
   institution: string;
   contentMd: string;
   achievementMd: string;
-  /**
-   * 本人が見出しと論文を自由に決められる研究紹介のセクション（年別・国際/国内別など）
-   */
-  researchSections: ResearchSectionModel[];
-};
-
-/**
- * メンバーページの研究セクション1つ分（見出し + 説明文 + 論文カード）
- */
-export type ResearchSectionModel = {
-  id: string;
-  heading: string;
-  descriptionMd: string | null;
-  presentations: PresentationModel[];
 };
 
 export type PartialNewsModel = {
@@ -70,7 +56,7 @@ export type NewsModel = PartialNewsModel & {
 };
 
 /**
- * 論文カード1枚分（ニュースや研究セクションに紐付けた論文エントリから作る）
+ * 学会参加報告の論文カード1枚分（ニュースに紐付けた論文エントリから作る）
  */
 export type PresentationModel = {
   title: string;

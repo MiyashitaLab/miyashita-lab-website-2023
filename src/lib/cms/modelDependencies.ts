@@ -1,8 +1,4 @@
-import {
-  fetchMemberSlugByAuthor,
-  fetchMemberSlugsByPaper,
-  fetchMemberSlugsByResearchSection,
-} from "@/lib/cms/fetchMember";
+import { fetchMemberSlugByAuthor } from "@/lib/cms/fetchMember";
 import { fetchNewsSlugsByPaper } from "@/lib/cms/fetchNews";
 import {
   fetchPaperIdListByAuthor,
@@ -49,22 +45,13 @@ export const modelDependencies = {
   paper: async ({ id, slug }) => {
     //paperはslugを持たない
     //学会参加報告の論文カードにタイトル・サムネイル・表彰等を表示しているので、そのニュースも更新する
-    //メンバーページの研究セクションも同様
-    const [newsSlugs, memberSlugs] = await Promise.all([
-      fetchNewsSlugsByPaper(id).catch(() => []),
-      fetchMemberSlugsByPaper(id).catch(() => []),
-    ]);
+    const newsSlugs = await fetchNewsSlugsByPaper(id).catch(() => []);
     return [
       ROUTES.HOME,
       ROUTES.RESEARCHES,
       ROUTES.RESEARCH_DETAIL(id),
       ...newsSlugs.map((newsSlug) => ROUTES.NEWS_DETAIL(newsSlug)),
-      ...memberSlugs.map((memberSlug) => ROUTES.MEMBER_DETAIL(memberSlug)),
     ];
-  },
-  researchSection: async ({ id }) => {
-    const memberSlugs = await fetchMemberSlugsByResearchSection(id);
-    return memberSlugs.map((memberSlug) => ROUTES.MEMBER_DETAIL(memberSlug));
   },
   copyright: async ({ id }) => {
     const paperIdList = await fetchPaperIdListByCopyright(id);
