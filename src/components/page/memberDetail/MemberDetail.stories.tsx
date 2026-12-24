@@ -83,6 +83,11 @@ export const WithoutAuthor: Story = {
   },
 };
 
+const presentations = ec2025PresentationsMock.map((presentation) => ({
+  ...presentation,
+  venue: "エンタテインメントコンピューティングシンポジウム2025論文集",
+}));
+
 /** 業績に論文URLを書いて、論文カードを並べた例 */
 export const WithPaperCards: Story = {
   ...Primary,
@@ -90,12 +95,12 @@ export const WithPaperCards: Story = {
     ...Primary.args,
     achievementBlocks: [
       { type: "markdown", markdown: "## 国際会議" },
-      { type: "papers", presentations: ec2025PresentationsMock.slice(0, 2) },
+      { type: "papers", presentations: presentations.slice(0, 2) },
       {
         type: "markdown",
         markdown: "## 国内会議\n**主著**の論文を中心に載せています。",
       },
-      { type: "papers", presentations: ec2025PresentationsMock.slice(2, 5) },
+      { type: "papers", presentations: presentations.slice(2, 5) },
       { type: "markdown", markdown: "## その他\n- 業績1\n- 業績2" },
     ],
   },

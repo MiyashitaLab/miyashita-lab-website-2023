@@ -34,7 +34,11 @@ const paper = (fields: Record<string, unknown>): PaperEntry =>
 describe("transformPresentationModel()", () => {
   test("論文エントリからカードの値を作る", () => {
     const result = transformPresentationModel(
-      paper({ awards: ["対話発表賞（一般）"] })
+      paper({
+        awards: ["対話発表賞（一般）"],
+        journalTitle: "情報処理学会論文誌",
+        publicationDate: "2025-10-15",
+      })
     );
 
     expect(result).toEqual({
@@ -47,8 +51,27 @@ describe("transformPresentationModel()", () => {
       },
       authors: ["宮下太郎", "宮下芳明"],
       awards: ["対話発表賞（一般）"],
+      venue: "情報処理学会論文誌, 2025",
     });
   });
+
+  test.each([
+    ["EC2025論文集", "2025-08-18", "EC2025論文集"],
+    ["UIST Adjunct ’26", "2026-11-02", "UIST Adjunct ’26"],
+    ["CHI '26", "2026-04-13", "CHI '26"],
+    [" PACMHCI ", "2026-11-20", "PACMHCI, 2026"],
+    ["PACMHCI", undefined, "PACMHCI"],
+    ["  ", "2026-11-20", null],
+    [undefined, "2026-11-20", null],
+  ])(
+    "発表情報: 年が名前に無いときだけ添える (%s, %s)",
+    (journalTitle, publicationDate, expected) => {
+      expect(
+        transformPresentationModel(paper({ journalTitle, publicationDate }))
+          ?.venue
+      ).toBe(expected);
+    }
+  );
 
   test("表彰が未入力なら空配列", () => {
     expect(transformPresentationModel(paper({}))?.awards).toEqual([]);
