@@ -3,6 +3,7 @@ import { FC } from "react";
 import { WrapImageSized } from "@/components/feature/wrapImage";
 import { MarkdownContent } from "@/components/ui/markdownContent";
 import { PageLink } from "@/components/ui/pageLink";
+import { PresentationCardSection } from "@/components/ui/presentationCard";
 import { ROUTES } from "@/lib/routes";
 import { MemberModel } from "@/models/models";
 
@@ -15,6 +16,7 @@ export const MemberDetail: FC<MemberModel & { hasPapers: boolean }> = ({
   institution,
   contentMd,
   achievementMd,
+  researchSections,
 }) => {
   const paperListUrl =
     author && hasPapers ? ROUTES.RESEARCH_AUTHOR_FILTERED(author.fullName) : null;
@@ -69,6 +71,22 @@ export const MemberDetail: FC<MemberModel & { hasPapers: boolean }> = ({
         <MarkdownContent markdown={contentMd} />
       </div>
       <hr className={"col-span-2 row-span-1 md:row-span-1"} />
+      {researchSections.length > 0 && (
+        <>
+          <div className={"col-span-2 min-w-0"}>
+            {researchSections.map((section, i) => (
+              <PresentationCardSection
+                key={`${section.id}-${i}`}
+                heading={section.heading}
+                descriptionMd={section.descriptionMd}
+                presentations={section.presentations}
+                showCounts={false}
+              />
+            ))}
+          </div>
+          {achievementMd && <hr className={"col-span-2 mt-8"} />}
+        </>
+      )}
       <div className={"col-span-2 row-span-1 md:row-span-1"}>
         <MarkdownContent markdown={achievementMd} />
       </div>

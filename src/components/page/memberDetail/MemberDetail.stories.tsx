@@ -3,6 +3,7 @@ import { StoryObj } from "@storybook/nextjs";
 import { MemberDetail } from "./MemberDetail";
 
 import { MemberDefaultImg } from "@/lib/publicImage";
+import { ec2025PresentationsMock } from "@/models/mockData";
 import { Layout } from "src/components/page/layout";
 
 import type { Meta } from "@storybook/nextjs";
@@ -57,6 +58,7 @@ export const Primary: Story = {
       "明治大学 総合数理学部 先端メディアサイエンス学科 教授 / JST CREST",
     contentMd: content,
     achievementMd: achievements,
+    researchSections: [],
   },
   render: (args) => (
     <Layout>
@@ -79,5 +81,50 @@ export const WithoutAuthor: Story = {
     ...Primary.args,
     author: undefined,
     hasPapers: false,
+  },
+};
+
+/** 年別に整理した例 */
+export const SectionsByYear: Story = {
+  ...Primary,
+  args: {
+    ...Primary.args,
+    researchSections: [
+      {
+        id: "2025",
+        heading: "2025年",
+        descriptionMd: null,
+        presentations: ec2025PresentationsMock.slice(0, 3),
+      },
+      {
+        id: "2024",
+        heading: "2024年",
+        descriptionMd: null,
+        presentations: ec2025PresentationsMock.slice(3, 5),
+      },
+    ],
+  },
+};
+
+/** 国際/国内で整理し、説明文も付けた例（業績欄は空） */
+export const SectionsByVenue: Story = {
+  ...Primary,
+  args: {
+    ...Primary.args,
+    achievementMd: "",
+    researchSections: [
+      {
+        id: "international",
+        heading: "国際会議",
+        descriptionMd: "**主著**の論文を中心に載せています。",
+        presentations: ec2025PresentationsMock.slice(0, 2),
+      },
+      {
+        id: "domestic",
+        heading: "国内会議",
+        descriptionMd: null,
+        presentations: ec2025PresentationsMock.slice(1, 4),
+      },
+    ],
   },
 };

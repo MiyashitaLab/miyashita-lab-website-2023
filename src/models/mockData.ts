@@ -70,6 +70,7 @@ export const memberModelMock = (faker: Faker): MemberModel => {
     author: authorModelMock(faker),
     contentMd: faker.lorem.paragraphs(),
     achievementMd: faker.lorem.paragraphs(),
+    researchSections: [],
     institution: "明治大学 総合数理学部 先端メディアサイエンス学科",
   };
 };

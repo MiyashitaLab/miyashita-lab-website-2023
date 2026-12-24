@@ -2,9 +2,14 @@ import { Entry } from "contentful";
 
 import { MemberDefaultImg } from "@/lib/publicImage";
 import { TypeMemberFields, TypeMemberSkeleton } from "@/models/contentful";
-import { MemberModel, PartialMemberModel } from "@/models/models";
+import {
+  MemberModel,
+  PartialMemberModel,
+  ResearchSectionModel,
+} from "@/models/models";
 import { transformAuthorModel } from "@/models/transformer/transformAuthor";
 import { transformCMSImage } from "@/models/transformer/transformCMSImage";
+import { transformResearchSectionModel } from "@/models/transformer/transformResearchSection";
 
 export const transformPartialMemberModal = (
   member: Entry<TypeMemberSkeleton, "WITHOUT_UNRESOLVABLE_LINKS", string>
@@ -51,13 +56,19 @@ export const transformPartialMemberModal = (
 export const transformMemberModel = (
   member: Entry<TypeMemberSkeleton, "WITHOUT_UNRESOLVABLE_LINKS", string>
 ): MemberModel => {
-  const { author, institution, content, achievement } = member.fields;
+  const { author, institution, content, achievement, researchSections } =
+    member.fields;
   return {
     ...transformPartialMemberModal(member),
     author: (author && transformAuthorModel(author)) ?? null,
     institution: institution,
     contentMd: content ?? "",
     achievementMd: achievement ?? "",
+    researchSections: (researchSections ?? [])
+      .map((section) =>
+        section ? transformResearchSectionModel(section) : null
+      )
+      .filter((section): section is ResearchSectionModel => section !== null),
   };
 };
 
